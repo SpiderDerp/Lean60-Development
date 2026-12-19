@@ -1,0 +1,104 @@
+sh tools/boot.sh
+Wrote screen shot to 'shot0009.gif', 3075 bytes
+Wrote screen shot to 'shot0008.gif', 3075 bytes
+Wrote screen shot to 'shot0008.gif', 3075 bytes
+Wrote screen shot to 'shot0008.gif', 3075 bytes
+python3 tools/replay.py twice
+AV 60.000000 44100.000000
+4 596 952 0 1 3 0 0 10 0 8 2
+WIN Easy 4852 frames 75 seconds
+4 596 952 0 1 3 0 0 10 0 8 2
+WIN Hard 4852 frames 75 seconds
+[INFO] [FREEINTV] Succeeded loading Executive BIOS from: exec.bin
+[INFO] [FREEINTV] Succeeded loading Graphics BIOS from: grom.bin
+[INFO] [FREEINTV] Attempting to load cartridge ROM from: dist/Lean60.rom
+[INFO] [FREEINTV] Cartridge load complete: 52293 bytes read
+[INFO] [FREEINTV] Intellicart cartridge format detected
+python3 tools/replay.py hard
+AV 60.000000 44100.000000
+4 596 952 0 1 3 0 0 10 0 8 2
+WIN Hard 4852 frames 75 seconds
+[INFO] [FREEINTV] Succeeded loading Executive BIOS from: exec.bin
+[INFO] [FREEINTV] Succeeded loading Graphics BIOS from: grom.bin
+[INFO] [FREEINTV] Attempting to load cartridge ROM from: dist/Lean60.rom
+[INFO] [FREEINTV] Cartridge load complete: 52293 bytes read
+[INFO] [FREEINTV] Intellicart cartridge format detected
+python3 tools/replay.py retry
+AV 60.000000 44100.000000
+0 44 344 0 1 0 0 32 58 1 102 0
+0 44 344 0 1 0 0 32 58 2 118 0
+0 44 82 44 0 0 0 32 60 0 22 0
+PASS death, disc, upper jump, Enter, timeout, Clear, Hard
+[INFO] [FREEINTV] Succeeded loading Executive BIOS from: exec.bin
+[INFO] [FREEINTV] Succeeded loading Graphics BIOS from: grom.bin
+[INFO] [FREEINTV] Attempting to load cartridge ROM from: dist/Lean60.rom
+[INFO] [FREEINTV] Cartridge load complete: 52293 bytes read
+[INFO] [FREEINTV] Intellicart cartridge format detected
+python3 tools/replay.py keypad
+AV 60.000000 44100.000000
+0 44 344 0 1 0 0 32 59 0 86 0
+PASS keypad 1
+[INFO] [FREEINTV] Succeeded loading Executive BIOS from: exec.bin
+[INFO] [FREEINTV] Succeeded loading Graphics BIOS from: grom.bin
+[INFO] [FREEINTV] Attempting to load cartridge ROM from: dist/Lean60.rom
+[INFO] [FREEINTV] Cartridge load complete: 52293 bytes read
+[INFO] [FREEINTV] Intellicart cartridge format detected
+for branch in spring flight wind return boss drop; do python3 tools/branches.py $branch || exit 1; done
+AV 60.000000 44100.000000
+1 769 544 0 1 0 0 32 46 0 124 8
+1 747 543 65514 0 0 0 32 46 0 154 0
+PASS spring
+[INFO] [FREEINTV] Succeeded loading Executive BIOS from: exec.bin
+[INFO] [FREEINTV] Succeeded loading Graphics BIOS from: grom.bin
+[INFO] [FREEINTV] Attempting to load cartridge ROM from: dist/Lean60.rom
+[INFO] [FREEINTV] Cartridge load complete: 52293 bytes read
+[INFO] [FREEINTV] Intellicart cartridge format detected
+AV 60.000000 44100.000000
+1 667 538 0 0 2 0 32 45 0 175 8
+5 617 622 50 0 2 0 32 45 1 200 0
+PASS flight
+[INFO] [FREEINTV] Succeeded loading Executive BIOS from: exec.bin
+[INFO] [FREEINTV] Succeeded loading Graphics BIOS from: grom.bin
+[INFO] [FREEINTV] Attempting to load cartridge ROM from: dist/Lean60.rom
+[INFO] [FREEINTV] Cartridge load complete: 52293 bytes read
+[INFO] [FREEINTV] Intellicart cartridge format detected
+AV 60.000000 44100.000000
+2 61 746 65527 0 0 0 32 41 0 95 2
+2 178 794 22 0 0 0 32 40 1 134 2
+PASS wind
+[INFO] [FREEINTV] Succeeded loading Executive BIOS from: exec.bin
+[INFO] [FREEINTV] Succeeded loading Graphics BIOS from: grom.bin
+[INFO] [FREEINTV] Attempting to load cartridge ROM from: dist/Lean60.rom
+[INFO] [FREEINTV] Cartridge load complete: 52293 bytes read
+[INFO] [FREEINTV] Intellicart cartridge format detected
+AV 60.000000 44100.000000
+2 482 883 9 0 0 0 32 35 0 104 8
+2 482 930 39 0 0 0 32 35 1 119 0
+PASS return
+[INFO] [FREEINTV] Succeeded loading Executive BIOS from: exec.bin
+[INFO] [FREEINTV] Succeeded loading Graphics BIOS from: grom.bin
+[INFO] [FREEINTV] Attempting to load cartridge ROM from: dist/Lean60.rom
+[INFO] [FREEINTV] Cartridge load complete: 52293 bytes read
+[INFO] [FREEINTV] Intellicart cartridge format detected
+AV 60.000000 44100.000000
+3 420 952 0 1 3 0 30 23 0 209 0
+5 420 952 0 1 3 0 30 22 1 226 0
+PASS boss
+[INFO] [FREEINTV] Succeeded loading Executive BIOS from: exec.bin
+[INFO] [FREEINTV] Succeeded loading Graphics BIOS from: grom.bin
+[INFO] [FREEINTV] Attempting to load cartridge ROM from: dist/Lean60.rom
+[INFO] [FREEINTV] Cartridge load complete: 52293 bytes read
+[INFO] [FREEINTV] Intellicart cartridge format detected
+AV 60.000000 44100.000000
+0 804 256 0 1 0 0 32 47 0 82 0
+5 828 268 18 0 0 0 32 47 1 94 2
+PASS drop
+[INFO] [FREEINTV] Succeeded loading Executive BIOS from: exec.bin
+[INFO] [FREEINTV] Succeeded loading Graphics BIOS from: grom.bin
+[INFO] [FREEINTV] Attempting to load cartridge ROM from: dist/Lean60.rom
+[INFO] [FREEINTV] Cartridge load complete: 52293 bytes read
+[INFO] [FREEINTV] Intellicart cartridge format detected
+python3 tools/jz.py ntsc
+ntsc 2261 WIN {'AREA': 4, 'PX': 596, 'PY': 952, 'TICK': 8, 'PAD': 2, 'POWER': 3, 'HP': 0, 'DEATHS': 0, 'SECONDS': 10, 'TOTAL': 75, 'FRAMES': 2, 'RATE': 90, 'CHOICE': 1}
+python3 tools/jz.py pal hard
+pal 2261 WIN {'AREA': 4, 'PX': 596, 'PY': 952, 'TICK': 8, 'PAD': 2, 'POWER': 3, 'HP': 0, 'DEATHS': 0, 'SECONDS': 10, 'TOTAL': 75, 'FRAMES': 1, 'RATE': 75, 'CHOICE': 2}
