@@ -1,0 +1,62 @@
+	REM Original PSG loops (not Unity MP3s). SOUND 2 is free under PLAY SIMPLE.
+
+start_music_easy:	PROCEDURE
+	PLAY SIMPLE
+	PLAY music_easy
+	RETURN
+	END
+
+start_music_hard:	PROCEDURE
+	PLAY SIMPLE
+	PLAY music_hard
+	RETURN
+	END
+
+play_sfx_jump:	PROCEDURE
+	SOUND 2, 180, 12
+	RETURN
+	END
+
+play_sfx_shoot:	PROCEDURE
+	SOUND 2, 90, 14
+	RETURN
+	END
+
+play_sfx_hurt:	PROCEDURE
+	SOUND 2, 400, 14
+	RETURN
+	END
+
+play_sfx_win:	PROCEDURE
+	SOUND 2, 120, 14
+	RETURN
+	END
+
+play_sfx_portal:	PROCEDURE
+	SOUND 2, 60, 12
+	RETURN
+	END
+
+music_easy:
+	DATA 8
+	MUSIC C4,E4,G4
+	MUSIC S,S,S
+	MUSIC F4,A4,C5
+	MUSIC S,S,S
+	MUSIC G4,B4,D5
+	MUSIC S,S,S
+	MUSIC E4,G4,C5
+	MUSIC S,S,S
+	MUSIC REPEAT
+
+music_hard:
+	DATA 6
+	MUSIC E3,B3,E4
+	MUSIC S,S,S
+	MUSIC G3,D4,G4
+	MUSIC S,-,-
+	MUSIC A3,E4,A4
+	MUSIC S,S,S
+	MUSIC B3,F4#,B4
+	MUSIC S,-,-
+	MUSIC REPEAT

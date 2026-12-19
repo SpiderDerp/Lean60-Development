@@ -76,11 +76,28 @@ public class PlayerController : MonoBehaviour
         {
             var check = new GameObject("GroundCheck");
             check.transform.SetParent(transform);
-            check.transform.localPosition = new Vector3(0f, -0.58f, 0f);
             groundCheck = check.transform;
         }
 
+        PlaceGroundCheck();
         SetupInput();
+    }
+
+    void PlaceGroundCheck()
+    {
+        if (groundCheck == null)
+            return;
+
+        var box = GetComponent<BoxCollider2D>();
+        if (box != null)
+        {
+            float bottom = box.offset.y - box.size.y * 0.5f;
+            float localY = bottom - 0.06f / Mathf.Max(0.01f, Mathf.Abs(transform.localScale.y));
+            groundCheck.localPosition = new Vector3(box.offset.x, localY, 0f);
+            return;
+        }
+
+        groundCheck.localPosition = new Vector3(0f, -0.58f, 0f);
     }
 
     void SetupInput()

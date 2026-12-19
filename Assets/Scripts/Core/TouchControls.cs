@@ -147,7 +147,7 @@ public class TouchControls : MonoBehaviour
         text.alignment = TextAnchor.MiddleCenter;
         text.color = Color.white;
         text.raycastTarget = false;
-        text.text = label;
+        text.text = label.ToLowerInvariant();
         return go;
     }
 

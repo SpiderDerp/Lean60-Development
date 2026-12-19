@@ -46,6 +46,8 @@ public class MusicDirector : MonoBehaviour
         _source.playOnAwake = false;
         _source.loop = false;
         _source.spatialBlend = 0f;
+        _source.pitch = 1f;
+        _source.volume = 1f;
 
         if (catalog == null)
             catalog = Resources.Load<SoundtrackCatalog>("SoundtrackCatalog");
@@ -114,7 +116,7 @@ public class MusicDirector : MonoBehaviour
                 _queue.Add(source[i]);
         }
 
-        var rng = new System.Random();
+        var rng = new System.Random(GameSession.RunSeed);
         for (int i = _queue.Count - 1; i > 0; i--)
         {
             int j = rng.Next(i + 1);
@@ -186,12 +188,23 @@ public class MusicDirector : MonoBehaviour
         string url = StreamingUrl(track.path);
         using (var req = UnityWebRequestMultimedia.GetAudioClip(url, AudioType.MPEG))
         {
-            ((DownloadHandlerAudioClip)req.downloadHandler).streamAudio = true;
+            ((DownloadHandlerAudioClip)req.downloadHandler).streamAudio = false;
             yield return req.SendWebRequest();
             if (req.result == UnityWebRequest.Result.Success)
+            {
                 track.clip = DownloadHandlerAudioClip.GetContent(req);
+                if (track.clip != null && track.clip.frequency != AudioSettings.outputSampleRate)
+                {
+                    Debug.LogWarning(
+                        "Track sample rate mismatch for " + track.path +
+                        ": clip=" + track.clip.frequency +
+                        "Hz output=" + AudioSettings.outputSampleRate + "Hz");
+                }
+            }
             else
+            {
                 Debug.LogWarning("Failed to load track " + track.path + ": " + req.error);
+            }
         }
         _loading.Remove(track);
     }

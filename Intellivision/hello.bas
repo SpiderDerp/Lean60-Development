@@ -1,0 +1,8 @@
+	INCLUDE "constants.bas"
+	MODE 0,0,0,0,0
+	WAIT
+	CLS
+	PRINT AT SCREENPOS(5, 5) COLOR CS_GREEN,"LEAN60 INTY OK"
+loop:
+	WAIT
+	GOTO loop

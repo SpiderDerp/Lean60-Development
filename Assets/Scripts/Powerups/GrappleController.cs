@@ -7,11 +7,21 @@ public class GrappleController : MonoBehaviour
     [SerializeField] LayerMask grappleMask;
     [SerializeField] LineRenderer lineRenderer;
     [SerializeField] float ropeWidth = 0.05f;
+    [SerializeField] float viewMargin = 0.25f;
+    [SerializeField] float missExtendTime = 0.08f;
+    [SerializeField] float missHoldTime = 0.04f;
+    [SerializeField] float missRetractTime = 0.12f;
 
     DistanceJoint2D _joint;
     PlayerController _player;
     Rigidbody2D _anchorBody;
     Collider2D[] _ownColliders;
+
+    bool _missActive;
+    Vector2 _missOrigin;
+    Vector2 _missEnd;
+    float _missElapsed;
+    float _missDuration;
 
     public bool IsAttached => _joint != null && _joint.enabled && _anchorBody != null;
 
@@ -63,16 +73,49 @@ public class GrappleController : MonoBehaviour
 
     void LateUpdate()
     {
-        if (!IsAttached)
+        if (IsAttached)
         {
-            lineRenderer.enabled = false;
+            _missActive = false;
+            lineRenderer.useWorldSpace = true;
+            lineRenderer.enabled = true;
+            lineRenderer.SetPosition(0, transform.position);
+            lineRenderer.SetPosition(1, _anchorBody.position);
             return;
         }
 
-        lineRenderer.useWorldSpace = true;
-        lineRenderer.enabled = true;
-        lineRenderer.SetPosition(0, transform.position);
-        lineRenderer.SetPosition(1, _anchorBody.position);
+        if (_missActive)
+        {
+            _missElapsed += Time.deltaTime;
+            float tipT = MissTipProgress(_missElapsed);
+            Vector2 tip = Vector2.Lerp(_missOrigin, _missEnd, tipT);
+            lineRenderer.useWorldSpace = true;
+            lineRenderer.enabled = true;
+            lineRenderer.SetPosition(0, transform.position);
+            lineRenderer.SetPosition(1, tip);
+            if (_missElapsed >= _missDuration)
+            {
+                _missActive = false;
+                lineRenderer.enabled = false;
+            }
+            return;
+        }
+
+        lineRenderer.enabled = false;
+    }
+
+    float MissTipProgress(float elapsed)
+    {
+        float extend = Mathf.Max(0.001f, missExtendTime);
+        float hold = Mathf.Max(0f, missHoldTime);
+        float retract = Mathf.Max(0.001f, missRetractTime);
+
+        if (elapsed <= extend)
+            return elapsed / extend;
+        if (elapsed <= extend + hold)
+            return 1f;
+
+        float retractElapsed = elapsed - extend - hold;
+        return 1f - Mathf.Clamp01(retractElapsed / retract);
     }
 
     public void ToggleGrapple()
@@ -88,6 +131,8 @@ public class GrappleController : MonoBehaviour
         if (Player == null)
             return;
 
+        CancelMiss();
+
         float facing = Player.FacingSign;
         Vector2 origin = (Vector2)transform.position + new Vector2(facing * 0.6f, 0.1f);
         Vector2[] dirs =
@@ -98,16 +143,75 @@ public class GrappleController : MonoBehaviour
             new Vector2(facing * 0.35f, 1f).normalized
         };
 
+        if (!TryGetViewRect(out Rect view))
+        {
+            PlayMiss(origin, dirs[1]);
+            return;
+        }
+
+        if (!view.Contains(origin))
+        {
+            PlayMiss(origin, dirs[1]);
+            return;
+        }
+
         for (int i = 0; i < dirs.Length; i++)
         {
-            if (TryRay(origin, dirs[i]))
+            if (TryRay(origin, dirs[i], view))
                 return;
         }
+
+        PlayMiss(origin, dirs[1]);
     }
 
-    bool TryRay(Vector2 origin, Vector2 dir)
+    bool TryGetViewRect(out Rect view)
     {
-        RaycastHit2D[] hits = Physics2D.RaycastAll(origin, dir, maxDistance, grappleMask);
+        view = default;
+        var cam = Camera.main;
+        if (cam == null || !cam.orthographic)
+            return false;
+
+        float halfH = cam.orthographicSize - viewMargin;
+        float halfW = halfH * cam.aspect;
+        if (halfH <= 0.01f || halfW <= 0.01f)
+            return false;
+
+        Vector3 c = cam.transform.position;
+        view = new Rect(c.x - halfW, c.y - halfH, halfW * 2f, halfH * 2f);
+        return true;
+    }
+
+    float ClipRayToView(Vector2 origin, Vector2 dir, Rect view, float maxLen)
+    {
+        float tMax = maxLen;
+        if (Mathf.Abs(dir.x) > 0.0001f)
+        {
+            float tx = dir.x > 0f
+                ? (view.xMax - origin.x) / dir.x
+                : (view.xMin - origin.x) / dir.x;
+            if (tx >= 0f)
+                tMax = Mathf.Min(tMax, tx);
+        }
+
+        if (Mathf.Abs(dir.y) > 0.0001f)
+        {
+            float ty = dir.y > 0f
+                ? (view.yMax - origin.y) / dir.y
+                : (view.yMin - origin.y) / dir.y;
+            if (ty >= 0f)
+                tMax = Mathf.Min(tMax, ty);
+        }
+
+        return Mathf.Max(0f, tMax);
+    }
+
+    bool TryRay(Vector2 origin, Vector2 dir, Rect view)
+    {
+        float length = ClipRayToView(origin, dir, view, maxDistance);
+        if (length < 0.05f)
+            return false;
+
+        RaycastHit2D[] hits = Physics2D.RaycastAll(origin, dir, length, grappleMask);
         for (int i = 0; i < hits.Length; i++)
         {
             var hit = hits[i];
@@ -117,12 +221,35 @@ public class GrappleController : MonoBehaviour
                 continue;
             if (hit.collider.CompareTag("Player"))
                 continue;
+            if (!view.Contains(hit.point))
+                continue;
 
             AttachAt(hit.point);
             return true;
         }
 
         return false;
+    }
+
+    void PlayMiss(Vector2 origin, Vector2 dir)
+    {
+        float length = maxDistance;
+        if (TryGetViewRect(out Rect view) && view.Contains(origin))
+            length = ClipRayToView(origin, dir, view, maxDistance);
+
+        length = Mathf.Max(0.5f, length);
+        _missOrigin = origin;
+        _missEnd = origin + dir.normalized * length;
+        _missElapsed = 0f;
+        _missDuration = Mathf.Max(0.001f, missExtendTime) + Mathf.Max(0f, missHoldTime) + Mathf.Max(0.001f, missRetractTime);
+        _missActive = true;
+    }
+
+    void CancelMiss()
+    {
+        _missActive = false;
+        if (!IsAttached && lineRenderer != null)
+            lineRenderer.enabled = false;
     }
 
     bool IsOwnCollider(Collider2D collider)
@@ -142,6 +269,8 @@ public class GrappleController : MonoBehaviour
 
     void AttachAt(Vector2 worldPoint)
     {
+        CancelMiss();
+
         if (_anchorBody == null)
         {
             var anchorGo = new GameObject("GrappleAnchor");
@@ -162,6 +291,8 @@ public class GrappleController : MonoBehaviour
 
     public void ForceRelease()
     {
+        CancelMiss();
+
         if (_joint != null)
         {
             _joint.enabled = false;

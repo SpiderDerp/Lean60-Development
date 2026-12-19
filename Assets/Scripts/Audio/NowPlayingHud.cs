@@ -66,8 +66,8 @@ public class NowPlayingHud : MonoBehaviour
         if (track == null)
             return;
 
-        _title.text = string.IsNullOrEmpty(track.title) ? "Unknown" : track.title;
-        _artist.text = string.IsNullOrEmpty(track.artist) ? string.Empty : track.artist;
+        _title.text = string.IsNullOrEmpty(track.title) ? "unknown" : track.title.ToLowerInvariant();
+        _artist.text = string.IsNullOrEmpty(track.artist) ? string.Empty : track.artist.ToLowerInvariant();
 
         if (_fade != null)
             StopCoroutine(_fade);
@@ -119,7 +119,7 @@ public class NowPlayingHud : MonoBehaviour
         bgRt.offsetMin = new Vector2(-6f, -6f);
         bgRt.offsetMax = new Vector2(6f, 6f);
 
-        CreateText(out var heading, "Heading", "NOW PLAYING", 8, 0f);
+        CreateText(out var heading, "Heading", "now playing", 8, 0f);
         heading.color = new Color(1f, 1f, 1f, 0.7f);
         CreateText(out _title, "Title", string.Empty, 11, -12f);
         CreateText(out _artist, "Artist", string.Empty, 9, -26f);

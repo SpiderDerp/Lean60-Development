@@ -23,6 +23,7 @@ public class GameManager : MonoBehaviour
     int _deaths;
     int _shownSeconds = int.MinValue;
     RunState _shownState = (RunState)(-1);
+    float _runElapsed;
 
     public RunState State { get; private set; } = RunState.Playing;
     public float TimeRemaining { get; private set; }
@@ -37,6 +38,8 @@ public class GameManager : MonoBehaviour
 
         Instance = this;
         TimeRemaining = roundSeconds;
+        _runElapsed = 0f;
+        Time.timeScale = 1f;
     }
 
     void Start()
@@ -56,6 +59,8 @@ public class GameManager : MonoBehaviour
     {
         if (State != RunState.Playing)
             return;
+
+        _runElapsed += Time.unscaledDeltaTime;
 
         float slowdown = countdownSlowdown > 0f ? countdownSlowdown : 1f;
         TimeRemaining -= Time.deltaTime / slowdown;
@@ -87,6 +92,28 @@ public class GameManager : MonoBehaviour
 
         State = RunState.Won;
         Time.timeScale = 0f;
+
+        GameSession.LastWin = true;
+        GameSession.LastDeaths = _deaths;
+        GameSession.LastRunSeconds = _runElapsed;
+
+        string difficultyLabel = GameSession.Selected == GameSession.Difficulty.Hard ? "hard" : "easy";
+        Transform hudRoot = null;
+        if (statusText != null && statusText.canvas != null)
+            hudRoot = statusText.canvas.transform;
+        else if (timerText != null && timerText.canvas != null)
+            hudRoot = timerText.canvas.transform;
+        else
+        {
+            var hud = GameObject.Find("HUD");
+            if (hud != null)
+                hudRoot = hud.transform;
+        }
+
+        if (statusText != null)
+            statusText.text = string.Empty;
+
+        WinSequence.Play(hudRoot, difficultyLabel, _deaths, _runElapsed);
         UpdateUi();
     }
 
@@ -131,10 +158,10 @@ public class GameManager : MonoBehaviour
         switch (State)
         {
             case RunState.Won:
-                statusText.text = "YOU WIN";
+                statusText.text = string.Empty;
                 break;
             case RunState.Lost:
-                statusText.text = "TIME UP";
+                statusText.text = "time up";
                 break;
             default:
                 statusText.text = string.Empty;

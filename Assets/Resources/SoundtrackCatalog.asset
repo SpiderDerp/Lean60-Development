@@ -21,10 +21,6 @@ MonoBehaviour:
     title: Back 2 Da Basics
     artist: Summrs
     accent: {r: 0, g: 0, b: 0, a: 0}
-  - path: Audio/Easy/BOSSUPPPP.mp3
-    title: BOSSUPPPP
-    artist: Che
-    accent: {r: 0, g: 0, b: 0, a: 0}
   - path: Audio/Easy/COINCIDENCE.mp3
     title: COINCIDENCE
     artist: LUCKI
@@ -53,6 +49,14 @@ MonoBehaviour:
     title: Peach Dream
     artist: 
     accent: {r: 0, g: 0, b: 0, a: 0}
+  - path: Audio/Easy/Not So Virgo of You.mp3
+    title: Not So Virgo of You
+    artist: LUCKI
+    accent: {r: 0, g: 0, b: 0, a: 0}
+  - path: Audio/Easy/Options.mp3
+    title: Options
+    artist: LUCKI
+    accent: {r: 0, g: 0, b: 0, a: 0}
   hard:
   - path: Audio/Hard/Bowling.mp3
     title: Bowling
@@ -70,19 +74,31 @@ MonoBehaviour:
     title: Maag Dump
     artist: Osamason
     accent: {r: 0, g: 0, b: 0, a: 0}
-  - path: Audio/Hard/OTHERSIDE.mp3
-    title: OTHERSIDE
-    artist: bladee
-    accent: {r: 0, g: 0, b: 0, a: 0}
   - path: Audio/Hard/Roc.mp3
     title: Roc
     artist: 2Slimey
     accent: {r: 0, g: 0, b: 0, a: 0}
   - path: Audio/Hard/Vet.mp3
     title: Vet
-    artist: 
+    artist: 2Slimey
     accent: {r: 0, g: 0, b: 0, a: 0}
-  - path: Audio/Hard/Wipe Yo Nose.mp3
-    title: Wipe Yo Nose
-    artist: Slayr
+  - path: Audio/Hard/2010 Justin Bieber.mp3
+    title: 2010 Justin Bieber
+    artist: Lucy Bedroque
+    accent: {r: 0, g: 0, b: 0, a: 0}
+  - path: Audio/Hard/DIOR LEOPARD.mp3
+    title: DIOR LEOPARD
+    artist: Lucy Bedroque
+    accent: {r: 0, g: 0, b: 0, a: 0}
+  - path: Audio/Hard/flying dutchman.mp3
+    title: flying dutchman
+    artist: bleood
+    accent: {r: 0, g: 0, b: 0, a: 0}
+  - path: Audio/Hard/MARRIED TO MY JEWELER.mp3
+    title: MARRIED TO MY JEWELER
+    artist: Lucy Bedroque
+    accent: {r: 0, g: 0, b: 0, a: 0}
+  - path: Audio/Hard/Meat.mp3
+    title: Meat
+    artist: 2Slimey
     accent: {r: 0, g: 0, b: 0, a: 0}
